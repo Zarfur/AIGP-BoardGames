@@ -8,6 +8,7 @@ async def main():
     
     app = Controller(None, MinimaxBot(5))
     #app = Controller(None, RandomBot())
-    app.run()
+    
+    await app.run()
 
 asyncio.run(main())

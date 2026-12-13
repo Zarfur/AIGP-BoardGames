@@ -24,7 +24,7 @@ class Controller:
 
     
 
-    def run_game(self, running):
+    async def run_game(self, running):
         while running:
             self.evaluate()
 
@@ -41,7 +41,8 @@ class Controller:
                             self.model.make_move(row, col, self.model.current_player)
             
             self.view.draw_stuff()
+            await asyncio.sleep(0)
 
-    def run(self):
+    async def run(self):
         running = True
-        self.run_game(running)
+        await self.run_game(running)
