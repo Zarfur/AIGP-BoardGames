@@ -1,12 +1,10 @@
 import asyncio
-from board import Board
 from model import OthelloModel
-from raycast import Raycast
 from view import View
 import pygame
 class Controller:
     def __init__(self, black, white):
-        self.model = OthelloModel(Board(), Raycast())
+        self.model = OthelloModel()
         self.black_player = black
         self.white_player = white
         self.view = View(self.model, self)

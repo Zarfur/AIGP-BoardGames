@@ -52,7 +52,7 @@ class MinimaxBot:
             else: target = 'B'
         valid_moves = model.get_valid_moves(target)
 
-        if not valid_moves: return self.minimax(depth - 1, model, cp, alpha, beta, not is_maximizing)
+        if not valid_moves: return self.minimax(depth - 1, model, target, alpha, beta, not is_maximizing)
 
         best_score = math.inf
         if is_maximizing: best_score = -math.inf
@@ -60,7 +60,7 @@ class MinimaxBot:
         for move in valid_moves:
             clone = model.clone()
             clone.make_move(*move, cp)  
-            score = self.minimax(depth - 1, clone, cp, alpha, beta, (not is_maximizing))
+            score = self.minimax(depth - 1, clone, target, alpha, beta, (not is_maximizing))
 
             if is_maximizing:
                 best_score = max(score, best_score)

@@ -1,6 +1,49 @@
 import random
-from raycast import Raycast
-from board import Board
+
+class Board:
+    def __init__(self, rows=8, cols=8):
+        self.rows = rows
+        self.cols = cols
+        self.grid = [[None for _ in range(cols)] for _ in range(rows)]
+        self.grid[3][3] = "W"
+        self.grid[4][4] = "W"
+        self.grid[3][4] = "B"
+        self.grid[4][3] = "B"
+
+
+    def in_bounds(self, r, c):
+        return 0 <= r < self.rows and 0 <= c < self.cols
+
+    
+    def clone(self):
+        new_board = Board(self.rows, self.cols)
+        new_board.grid = [row[:] for row in self.grid]
+        return new_board
+
+
+class Raycast:
+
+    DIRECTIONS = [(-1, -1), (-1, 0), (-1, 1),
+                (0, -1),           (0, 1),
+                (1, -1),  (1, 0),  (1, 1)]
+
+    def _get_flips_in_direction(self, board: Board, r, c, dr, dc, player):
+        flips = []
+        curr_r, curr_c = r + dr, c + dc
+
+        while board.in_bounds(curr_r, curr_c):
+            cell = board.grid[curr_r][curr_c]
+
+            if cell is None: return []
+            if cell != player: flips.append((curr_r, curr_c))
+            else: return flips
+
+            curr_r += dr
+            curr_c += dc
+                
+        return []
+
+
 class OthelloModel:
     WEIGHT_MATRIX = [
             [ 100, -20,  10,   5,   5,  10, -20,  100],
@@ -12,9 +55,9 @@ class OthelloModel:
             [ -20, -50,  -2,  -2,  -2,  -2, -50,  -20],
             [ 100, -20,  10,   5,   5,  10, -20,  100],
             ]
-    def __init__(self, board: Board, raycast: Raycast):
-        self.board = board
-        self.raycast = raycast
+    def __init__(self):
+        self.board = Board()
+        self.raycast = Raycast()
         self.current_player = 'B'
 
 
@@ -22,7 +65,9 @@ class OthelloModel:
         return 'W' if player == 'B' else 'B'
 
     def clone(self):
-        new_model = OthelloModel(self.board.clone(), self.raycast)
+        new_model = OthelloModel()
+        new_model.board = self.board.clone()
+        new_model.raycast = self.raycast
         new_model.current_player = self.current_player
         return new_model
 
