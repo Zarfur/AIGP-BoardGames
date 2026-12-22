@@ -5,7 +5,7 @@ from agent import MinimaxBot, RandomBot
 
 async def main():
     
-    app = Controller(None, MinimaxBot(3))
+    app = Controller(MinimaxBot(4), MinimaxBot(1))
     #app = Controller(None, RandomBot())
     
     await app.run()
